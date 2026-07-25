@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EletroZap — eletrônicos com o menor preço, ofertas relâmpago e frete grátis. Celulares, áudio, informática e casa inteligente.">
+<meta property="og:title" content="EletroZap — Tecnologia com o menor preço">
+<meta property="og:description" content="Ofertas relâmpago em eletrônicos, todo dia. Frete grátis e compra garantida.">
+<meta property="og:type" content="website">
+<title>EletroZap — Tecnologia com o menor preço</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#EE4D2D;
+    --primary-dark:#D23F1D;
+    --primary-light:#FFF0ED;
+    --accent:#FFC300;
+    --bg:#F5F5F5;
+    --card:#FFFFFF;
+    --text:#222222;
+    --muted:#757575;
+    --muted-2:#9c9c9c;
+    --border:#EFEFEF;
+    --green:#26AA99;
+    --radius:6px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Baloo 2', sans-serif;}
+  .mono{font-family:'Share Tech Mono', monospace;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 20px;}
+  ::selection{background:var(--primary); color:#fff;}
+
+  /* scrollbar hide for horizontal rows */
+  .hscroll{display:flex; gap:14px; overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none;}
+  .hscroll::-webkit-scrollbar{display:none;}
+
+  /* ---------- Top utility bar ---------- */
+  .topbar{background:#fdece7; border-bottom:1px solid var(--border); font-size:12.5px;}
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:center; height:34px; color:var(--muted);}
+  .topbar .left, .topbar .right{display:flex; gap:18px; align-items:center;}
+  .topbar a:hover{color:var(--primary-dark);}
+  .topbar .sep{width:1px; height:12px; background:var(--border);}
+
+  /* ---------- Header ---------- */
+  header.site{background:var(--primary); position:sticky; top:0; z-index:60; box-shadow:0 1px 4px rgba(0,0,0,0.12);}
+  .header-row{display:flex; align-items:center; gap:28px; padding:16px 0;}
+  .logo{display:flex; align-items:center; gap:8px; flex:none;}
+  .logo .bolt{
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+    background:#fff; border-radius:9px; color:var(--primary); flex:none;
+  }
+  .logo .word{font-family:'Baloo 2', sans-serif; font-weight:800; font-size:23px; color:#fff; letter-spacing:.01em;}
+  .logo .word span{color:#2b2118;}
+
+  .searchbar{flex:1; display:flex; background:#fff; border-radius:4px; overflow:hidden; height:42px;}
+  .searchbar input{flex:1; border:none; outline:none; padding:0 16px; font-size:14px; color:var(--text);}
+  .searchbar input::placeholder{color:var(--muted-2);}
+  .searchbar button{
+    background:var(--primary-dark); color:#fff; padding:0 22px; display:flex; align-items:center; justify-content:center;
+    transition:.15s;
+  }
+  .searchbar button:hover{background:#b3350f;}
+
+  .header-icons{display:flex; align-items:center; gap:22px; flex:none;}
+  .hicon{position:relative; color:#fff; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10.5px; opacity:.95;}
+  .hicon svg{width:23px; height:23px;}
+  .hicon .count{
+    position:absolute; top:-6px; right:-10px; background:#fff; color:var(--primary-dark);
+    font-size:10px; font-weight:800; min-width:16px; height:16px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; padding:0 3px;
+  }
+  .burger{display:none; flex-direction:column; gap:5px;}
+  .burger span{width:22px; height:2px; background:#fff;}
+
+  .search-tags{display:flex; gap:16px; padding:8px 0 2px; font-size:12px; color:#ffe3da; overflow-x:auto;}
+  .search-tags a:hover{color:#fff; text-decoration:underline;}
+
+  /* ---------- Category ribbon ---------- */
+  .cat-ribbon{background:#fff; border-bottom:1px solid var(--border);}
+  .cat-ribbon .hscroll{padding:12px 0;}
+  .cat-chip{
+    flex:none; display:flex; flex-direction:column; align-items:center; gap:6px;
+    font-size:11.5px; font-weight:600; color:var(--text); padding:4px 10px; border-radius:8px; transition:.15s;
+  }
+  .cat-chip:hover{background:var(--primary-light); color:var(--primary-dark);}
+  .cat-chip .ic{
+    width:38px; height:38px; border-radius:50%; background:var(--primary-light); color:var(--primary);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cat-chip .ic svg{width:19px; height:19px;}
+
+  /* ---------- Hero banner grid ---------- */
+  .hero-grid{display:grid; grid-template-columns:2fr 1fr; gap:14px; padding:16px 0;}
+  .hero-main{
+    border-radius:8px; overflow:hidden; position:relative; min-height:280px;
+    background:linear-gradient(115deg, #ff7a4d 0%, var(--primary) 55%, var(--primary-dark) 100%);
+    display:flex; align-items:center; padding:40px;
+  }
+  .hero-main .circuit{
+    position:absolute; inset:0; opacity:.16;
+    background-image:
+      linear-gradient(90deg, #fff 1px, transparent 1px),
+      linear-gradient(0deg, #fff 1px, transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(ellipse 70% 90% at 75% 50%, black 20%, transparent 70%);
+  }
+  .hero-main .content{position:relative; z-index:1; color:#fff; max-width:380px;}
+  .hero-main .eyebrow{font-size:12.5px; letter-spacing:.16em; font-weight:700; color:#ffe1d3; margin-bottom:10px;}
+  .hero-main h1{font-family:'Baloo 2', sans-serif; font-size:clamp(28px,3.4vw,40px); line-height:1.08; font-weight:800;}
+  .hero-main p{margin-top:12px; font-size:14.5px; color:#ffe8dd; line-height:1.6;}
+  .hero-main .btn-white{
+    margin-top:22px; display:inline-flex; background:#fff; color:var(--primary-dark); font-weight:800;
+    padding:12px 24px; border-radius:6px; font-size:14px;
+  }
+  .hero-side{display:flex; flex-direction:column; gap:14px;}
+  .hero-side .card{
+    flex:1; border-radius:8px; padding:22px; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; justify-content:center; color:#fff;
+  }
+  .hero-side .card.c1{background:linear-gradient(135deg,#2b2f77,#1a1c4d);}
+  .hero-side .card.c2{background:linear-gradient(135deg,#0e8c7c,#0a5f54);}
+  .hero-side .card h3{font-family:'Baloo 2', sans-serif; font-size:19px; font-weight:700;}
+  .hero-side .card p{font-size:12.5px; margin-top:6px; opacity:.85;}
+  .hero-side .card .tag{
+    position:absolute; top:14px; right:14px; background:var(--accent); color:#3a2a00;
+    font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px;
+  }
+
+  /* ---------- Section shell ---------- */
+  .section{padding:26px 0;}
+  .section-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .section-head h2{font-family:'Baloo 2', sans-serif; font-size:22px; font-weight:700; display:flex; align-items:center; gap:12px;}
+  .section-head .see-all{font-size:13px; font-weight:700; color:var(--primary); display:flex; align-items:center; gap:4px;}
+
+  /* ---------- Flash sale ---------- */
+  .flash{
+    background:linear-gradient(180deg,#fff, #fff5f2); border:1px solid #ffd9cc; border-radius:10px; padding:18px 20px 22px;
+  }
+  .flash-top{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin-bottom:16px;}
+  .flash-title{display:flex; align-items:center; gap:14px;}
+  .flash-title h2{
+    font-family:'Baloo 2', sans-serif; font-size:24px; font-weight:800; color:var(--primary-dark);
+    display:flex; align-items:center; gap:8px;
+  }
+  .flash-title h2 .bolt-ic{width:24px; height:24px; color:var(--accent);}
+  .countdown{display:flex; align-items:center; gap:6px;}
+  .countdown .lbl{font-size:12px; color:var(--muted); font-weight:600; margin-right:2px;}
+  .countdown .seg{
+    background:#1a1a1a; color:#00e6a8; font-family:'Share Tech Mono', monospace; font-size:19px; font-weight:700;
+    padding:5px 9px; border-radius:4px; min-width:34px; text-align:center; letter-spacing:1px;
+    box-shadow:inset 0 0 6px rgba(0,230,168,0.25);
+  }
+  .countdown .colon{color:var(--primary-dark); font-weight:800; font-size:16px;}
+  .flash-sub{font-size:12.5px; color:var(--muted);}
+
+  .flash-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  .fcard{background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; transition:.15s;}
+  .fcard:hover{box-shadow:0 6px 18px rgba(0,0,0,0.08); transform:translateY(-2px);}
+  .fcard .thumb{aspect-ratio:1/1; background:var(--primary-light); display:flex; align-items:center; justify-content:center; position:relative;}
+  .fcard .thumb svg{width:54%; color:var(--primary);}
+  .fcard .discount{
+    position:absolute; top:0; right:0; background:var(--primary-dark); color:#fff; font-size:10.5px; font-weight:800;
+    padding:3px 7px 3px 9px; border-bottom-left-radius:8px;
+  }
+  .fcard .body{padding:10px 12px 12px;}
+  .fcard .price-now{color:var(--primary-dark); font-weight:800; font-size:16px;}
+  .fcard .price-old{color:var(--muted-2); font-size:11.5px; text-decoration:line-through; margin-left:5px;}
+  .fcard .bar-wrap{margin-top:9px; background:#ffe1d3; border-radius:999px; height:14px; position:relative; overflow:hidden;}
+  .fcard .bar-fill{background:linear-gradient(90deg,#ff9466,var(--primary-dark)); height:100%; border-radius:999px;}
+  .fcard .bar-txt{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:700; color:#fff;}
+
+  /* ---------- Category icon grid ---------- */
+  .catgrid{display:grid; grid-template-columns:repeat(6,1fr); gap:14px;}
+  .catbox{
+    background:var(--card); border:1px solid var(--border); border-radius:8px; padding:20px 10px;
+    display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; transition:.15s;
+  }
+  .catbox:hover{border-color:var(--primary); transform:translateY(-2px);}
+  .catbox .ic{width:46px; height:46px; border-radius:50%; background:var(--primary-light); color:var(--primary); display:flex; align-items:center; justify-content:center;}
+  .catbox .ic svg{width:23px; height:23px;}
+  .catbox span{font-size:12.5px; font-weight:600;}
+
+  /* ---------- Product grid ---------- */
+  .pgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .pcard{background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; transition:.15s; display:flex; flex-direction:column;}
+  .pcard:hover{box-shadow:0 8px 22px rgba(0,0,0,0.09); transform:translateY(-2px); border-color:#ffd9cc;}
+  .pcard .thumb{aspect-ratio:1/1; background:#fafafa; display:flex; align-items:center; justify-content:center; position:relative; border-bottom:1px solid var(--border);}
+  .pcard .thumb svg{width:50%; color:#c9541f;}
+  .pcard .badge{
+    position:absolute; top:8px; left:8px; font-size:10px; font-weight:800; padding:3px 8px; border-radius:4px;
+  }
+  .badge.mais-vendido{background:var(--green); color:#fff;}
+  .badge.novo{background:#2b2f77; color:#fff;}
+  .badge.frete{position:absolute; top:8px; right:8px; background:#fff; border:1px solid var(--green); color:var(--green); font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:4px;}
+  .pcard .body{padding:12px 13px 14px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .pcard h3{font-size:13.5px; font-weight:500; line-height:1.4; color:var(--text); min-height:37px;}
+  .pcard .stars{display:flex; align-items:center; gap:5px; font-size:11.5px; color:var(--muted);}
+  .pcard .stars .st{color:var(--accent);}
+  .pcard .price-row{display:flex; align-items:baseline; gap:8px; margin-top:2px;}
+  .pcard .price{color:var(--primary-dark); font-weight:800; font-size:17px;}
+  .pcard .price-old{color:var(--muted-2); font-size:11.5px; text-decoration:line-through;}
+  .pcard .pct{color:var(--primary); font-size:11px; font-weight:700;}
+  .pcard .sold{font-size:11px; color:var(--muted-2);}
+  .pcard .addbtn{
+    margin-top:8px; border:1px solid var(--primary); color:var(--primary-dark); text-align:center; padding:8px;
+    border-radius:6px; font-size:12.5px; font-weight:700; transition:.15s;
+  }
+  .pcard .addbtn:hover{background:var(--primary); color:#fff;}
+
+  /* ---------- Trust strip ---------- */
+  .trust{background:var(--card); border:1px solid var(--border); border-radius:8px; display:grid; grid-template-columns:repeat(4,1fr); padding:22px 0;}
+  .trust .item{display:flex; align-items:center; gap:12px; padding:0 24px; border-right:1px solid var(--border);}
+  .trust .item:last-child{border-right:none;}
+  .trust .ic{width:34px; height:34px; color:var(--primary); flex:none;}
+  .trust h4{font-size:13px; font-weight:700;}
+  .trust p{font-size:11.5px; color:var(--muted); margin-top:2px;}
+
+  /* ---------- App banner ---------- */
+  .appban{
+    margin-top:10px; border-radius:10px; background:linear-gradient(115deg,#1a1c4d,#2b2f77);
+    color:#fff; display:flex; align-items:center; justify-content:space-between; padding:34px 40px; gap:24px; flex-wrap:wrap;
+  }
+  .appban h3{font-family:'Baloo 2', sans-serif; font-size:22px; font-weight:700;}
+  .appban p{font-size:13px; color:#c7c9ee; margin-top:6px; max-width:420px;}
+  .appban .stores{display:flex; gap:12px;}
+  .appban .store-btn{
+    border:1px solid rgba(255,255,255,0.35); border-radius:7px; padding:9px 16px; font-size:12.5px; font-weight:700;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{background:#2b2118; color:#c9c2b4; margin-top:36px; padding-top:44px; font-size:13px;}
+  .foot-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:28px; padding-bottom:30px; border-bottom:1px solid rgba(255,255,255,0.08);}
+  .foot-grid h5{color:#fff; font-size:13px; letter-spacing:.04em; margin-bottom:16px; text-transform:uppercase;}
+  .foot-grid ul li{margin-bottom:10px;}
+  .foot-grid a:hover{color:#fff;}
+  .foot-brand .logo{margin-bottom:12px;}
+  .foot-brand p{font-size:12.5px; line-height:1.7; color:#a39c8d;}
+  .social-row{display:flex; gap:10px; margin-top:14px;}
+  .social-row a{width:32px; height:32px; border-radius:50%; border:1px solid rgba(255,255,255,0.18); display:flex; align-items:center; justify-content:center;}
+  .social-row svg{width:15px; height:15px;}
+  .pay-row{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;}
+  .pay-row span{
+    border:1px solid rgba(255,255,255,0.18); border-radius:4px; padding:5px 9px; font-size:10.5px; font-weight:700; color:#e4dfd2;
+  }
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:12px; color:#8b8474; flex-wrap:wrap; gap:8px;}
+
+  /* ---------- Back to top ---------- */
+  .totop{
+    position:fixed; right:22px; bottom:26px; width:44px; height:44px; border-radius:50%;
+    background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25); opacity:0; pointer-events:none; transition:.25s; z-index:70;
+  }
+  .totop.show{opacity:1; pointer-events:auto;}
+  .totop svg{width:20px; height:20px;}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-side{flex-direction:row;}
+    .flash-grid{grid-template-columns:repeat(3,1fr);}
+    .catgrid{grid-template-columns:repeat(4,1fr);}
+    .pgrid{grid-template-columns:repeat(3,1fr);}
+    .trust{grid-template-columns:repeat(2,1fr);}
+    .trust .item{border-right:none; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:6px;}
+    .foot-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width: 640px){
+    .searchbar{order:3; width:100%;}
+    .header-row{flex-wrap:wrap;}
+    .burger{display:flex;}
+    .cat-ribbon, .search-tags{display:none;}
+    .flash-grid{grid-template-columns:repeat(2,1fr);}
+    .catgrid{grid-template-columns:repeat(3,1fr);}
+    .pgrid{grid-template-columns:repeat(2,1fr);}
+    .trust{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:repeat(2,1fr);}
+    .appban{flex-direction:column; text-align:center; justify-content:center;}
+    .appban .stores{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="left">
+      <a href="#">Baixe o App</a>
+      <span class="sep"></span>
+      <a href="#">Venda na EletroZap</a>
+    </div>
+    <div class="right">
+      <a href="#">Ajuda</a>
+      <span class="sep"></span>
+      <a href="#">Notificações</a>
+      <span class="sep"></span>
+      <a href="#">Entrar</a>
+      <span class="sep"></span>
+      <a href="#"><b>Cadastre-se</b></a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="header-row">
+      <a class="logo" href="#top">
+        <span class="bolt">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg>
+        </span>
+        <span class="word">Eletro<span>Zap</span></span>
+      </a>
+
+      <form class="searchbar" onsubmit="return false">
+        <input type="text" placeholder="Buscar fones, celulares, notebooks...">
+        <button type="submit" aria-label="Buscar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </form>
+
+      <div class="header-icons">
+        <a class="hicon" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 8.6c0-3-2.4-5.4-5.4-5.4-1.7 0-3.2.8-4.4 2.1C9.8 4 8.3 3.2 6.6 3.2 3.6 3.2 1.2 5.6 1.2 8.6c0 6.4 9.8 11.2 9.8 11.2s9.8-4.8 9.8-11.2z" transform="translate(1,0) scale(0.92)"/></svg>
+          Favoritos
+        </a>
+        <a class="hicon" href="#carrinho">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="count" id="cartCount">0</span>
+          Carrinho
+        </a>
+        <div class="burger" id="burger"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="search-tags">
+      <a href="#">iPhone 15</a><a href="#">Fone bluetooth</a><a href="#">Notebook gamer</a><a href="#">Smartwatch</a><a href="#">Power bank</a><a href="#">Câmera de segurança</a>
+    </div>
+  </div>
+</header>
+
+<nav class="cat-ribbon">
+  <div class="wrap">
+    <div class="hscroll">
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></span>Celulares</a>
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span>Informática</a>
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15a9 9 0 0 1 18 0"/><rect x="1" y="15" width="6" height="6" rx="1.5"/><rect x="17" y="15" width="6" height="6" rx="1.5"/></svg></span>Áudio</a>
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Casa Inteligente</a>
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg></span>Games</a>
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>Wearables</a>
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span>Acessórios</a>
+      <a class="cat-chip" href="#produtos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18M3 10l1.5-5h15L21 10M3 10v9h18v-9"/></svg></span>Câmeras</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <section class="hero-grid">
+    <div class="hero-main">
+      <div class="circuit"></div>
+      <div class="content">
+        <div class="eyebrow">SEMANA DA TECNOLOGIA</div>
+        <h1 class="display">Até 40% OFF em eletrônicos selecionados</h1>
+        <p>Celulares, notebooks e fones com preço de fábrica. Estoque limitado — pagamento em até 12x.</p>
+        <a class="btn-white" href="#produtos">VER OFERTAS →</a>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="card c1">
+        <span class="tag">FRETE GRÁTIS</span>
+        <h3 class="display">Notebooks Gamer</h3>
+        <p>A partir de 12x sem juros</p>
+      </div>
+      <div class="card c2">
+        <span class="tag">NOVIDADE</span>
+        <h3 class="display">Casa Inteligente</h3>
+        <p>Controle tudo pelo app</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flash">
+    <div class="flash">
+      <div class="flash-top">
+        <div class="flash-title">
+          <h2>
+            <svg class="bolt-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg>
+            Oferta Relâmpago
+          </h2>
+          <div class="countdown">
+            <span class="lbl">Termina em</span>
+            <span class="seg" id="cd-h">02</span><span class="colon">:</span>
+            <span class="seg" id="cd-m">45</span><span class="colon">:</span>
+            <span class="seg" id="cd-s">30</span>
+          </div>
+        </div>
+        <a class="see-all" href="#produtos">Ver tudo →</a>
+      </div>
+      <div class="flash-grid">
+        <div class="fcard">
+          <div class="thumb">
+            <span class="discount">-32%</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="30" y="8" width="40" height="84" rx="6"/><line x1="42" y1="86" x2="58" y2="86"/></svg>
+          </div>
+          <div class="body">
+            <div><span class="price-now">R$ 1.699</span><span class="price-old">R$ 2.499</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:78%"></div><span class="bar-txt">78% vendido</span></div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="thumb">
+            <span class="discount">-25%</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M30 40a20 20 0 0 1 40 0v18a20 20 0 0 1-40 0z"/><path d="M20 45v10a30 30 0 0 0 60 0V45"/><line x1="50" y1="85" x2="50" y2="94"/></svg>
+          </div>
+          <div class="body">
+            <div><span class="price-now">R$ 149</span><span class="price-old">R$ 199</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:54%"></div><span class="bar-txt">54% vendido</span></div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="thumb">
+            <span class="discount">-18%</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="25" width="80" height="50" rx="5"/><line x1="30" y1="85" x2="70" y2="85"/><line x1="50" y1="75" x2="50" y2="85"/></svg>
+          </div>
+          <div class="body">
+            <div><span class="price-now">R$ 3.299</span><span class="price-old">R$ 3.999</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:91%"></div><span class="bar-txt">91% vendido</span></div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="thumb">
+            <span class="discount">-40%</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="6" fill="currentColor"/></svg>
+          </div>
+          <div class="body">
+            <div><span class="price-now">R$ 249</span><span class="price-old">R$ 419</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:63%"></div><span class="bar-txt">63% vendido</span></div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="thumb">
+            <span class="discount">-22%</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="12" y="15" width="76" height="50" rx="4"/><line x1="35" y1="80" x2="65" y2="80"/><line x1="50" y1="65" x2="50" y2="80"/></svg>
+          </div>
+          <div class="body">
+            <div><span class="price-now">R$ 1.099</span><span class="price-old">R$ 1.399</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:40%"></div><span class="bar-txt">40% vendido</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Compre por Categoria</h2></div>
+    <div class="catgrid">
+      <div class="catbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/></svg></span><span>Celulares</span></div>
+      <div class="catbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="13" rx="2"/></svg></span><span>Notebooks</span></div>
+      <div class="catbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 15a9 9 0 0 1 18 0"/><rect x="1" y="15" width="6" height="6" rx="1.5"/><rect x="17" y="15" width="6" height="6" rx="1.5"/></svg></span><span>Fones</span></div>
+      <div class="catbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span>Smartwatches</span></div>
+      <div class="catbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Casa Inteligente</span></div>
+      <div class="catbox"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/></svg></span><span>Games</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="produtos">
+    <div class="section-head">
+      <h2>Você Também Pode Gostar</h2>
+      <a class="see-all" href="#">Ver mais →</a>
+    </div>
+    <div class="pgrid">
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge mais-vendido">MAIS VENDIDO</span>
+          <span class="badge frete">FRETE GRÁTIS</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="30" y="8" width="40" height="84" rx="6"/><line x1="42" y1="86" x2="58" y2="86"/><circle cx="50" cy="20" r="2" fill="currentColor"/></svg>
+        </div>
+        <div class="body">
+          <h3>Smartphone Zap X200 128GB Tela 6.5"</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.8 (2.3 mil)</div>
+          <div class="price-row"><span class="price">R$ 1.699</span><span class="price-old">R$ 2.499</span><span class="pct">-32%</span></div>
+          <div class="sold">4,1 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge novo">NOVO</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M30 40a20 20 0 0 1 40 0v18a20 20 0 0 1-40 0z"/><path d="M20 45v10a30 30 0 0 0 60 0V45"/><line x1="50" y1="85" x2="50" y2="94"/></svg>
+        </div>
+        <div class="body">
+          <h3>Fone Bluetooth ZapBuds Pro Cancelamento de Ruído</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.7 (980)</div>
+          <div class="price-row"><span class="price">R$ 149</span><span class="price-old">R$ 199</span><span class="pct">-25%</span></div>
+          <div class="sold">1,8 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge frete">FRETE GRÁTIS</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="25" width="80" height="50" rx="5"/><line x1="30" y1="85" x2="70" y2="85"/><line x1="50" y1="75" x2="50" y2="85"/></svg>
+        </div>
+        <div class="body">
+          <h3>Notebook Zap Gamer i7 16GB RTX 4060</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.9 (512)</div>
+          <div class="price-row"><span class="price">R$ 3.299</span><span class="price-old">R$ 3.999</span><span class="pct">-18%</span></div>
+          <div class="sold">760 vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge mais-vendido">MAIS VENDIDO</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="6" fill="currentColor"/><line x1="50" y1="16" x2="50" y2="24"/></svg>
+        </div>
+        <div class="body">
+          <h3>Smartwatch ZapFit 2 GPS Monitor Cardíaco</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.6 (1,4 mil)</div>
+          <div class="price-row"><span class="price">R$ 249</span><span class="price-old">R$ 419</span><span class="pct">-40%</span></div>
+          <div class="sold">2,9 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="15" y="30" width="70" height="45" rx="5"/><path d="M40 30V20a10 10 0 0 1 20 0v10"/></svg>
+        </div>
+        <div class="body">
+          <h3>Caixa de Som Zap Boom Bluetooth 40W à Prova d'Água</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.5 (670)</div>
+          <div class="price-row"><span class="price">R$ 219</span><span class="price-old">R$ 289</span><span class="pct">-24%</span></div>
+          <div class="sold">1,1 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge frete">FRETE GRÁTIS</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="18" y="35" width="64" height="30" rx="15"/><rect x="24" y="41" width="30" height="18" rx="9" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div class="body">
+          <h3>Power Bank Zap 20.000mAh Carga Turbo 22.5W</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.7 (1,2 mil)</div>
+          <div class="price-row"><span class="price">R$ 99</span><span class="price-old">R$ 139</span><span class="pct">-29%</span></div>
+          <div class="sold">3,2 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge novo">NOVO</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="20" width="80" height="55" rx="5"/><circle cx="50" cy="47" r="14"/></svg>
+        </div>
+        <div class="body">
+          <h3>Mouse Gamer Zap Vortex RGB 16000 DPI</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.8 (890)</div>
+          <div class="price-row"><span class="price">R$ 129</span><span class="price-old">R$ 179</span><span class="pct">-28%</span></div>
+          <div class="sold">1,6 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge mais-vendido">MAIS VENDIDO</span>
+          <span class="badge frete">FRETE GRÁTIS</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="12" y="30" width="76" height="22" rx="4"/><line x1="20" y1="52" x2="20" y2="60"/><line x1="80" y1="52" x2="80" y2="60"/></svg>
+        </div>
+        <div class="body">
+          <h3>Teclado Mecânico Zap Strike Switch Blue RGB</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.9 (1,05 mil)</div>
+          <div class="price-row"><span class="price">R$ 189</span><span class="price-old">R$ 259</span><span class="pct">-27%</span></div>
+          <div class="sold">2,1 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="6" y="18" width="88" height="50" rx="4"/><path d="M40 76h20l3 8H37z"/></svg>
+        </div>
+        <div class="body">
+          <h3>Smart TV Zap 50" 4K UHD com Comando de Voz</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.6 (430)</div>
+          <div class="price-row"><span class="price">R$ 2.199</span><span class="price-old">R$ 2.799</span><span class="pct">-21%</span></div>
+          <div class="sold">590 vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge frete">FRETE GRÁTIS</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="45" r="22"/><circle cx="50" cy="45" r="8"/><rect x="42" y="15" width="16" height="10" rx="2"/></svg>
+        </div>
+        <div class="body">
+          <h3>Câmera de Segurança Zap View Wi-Fi Full HD</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.7 (760)</div>
+          <div class="price-row"><span class="price">R$ 119</span><span class="price-old">R$ 169</span><span class="pct">-30%</span></div>
+          <div class="sold">1,4 mil vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <span class="badge novo">NOVO</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="20" y="10" width="60" height="80" rx="8"/><line x1="35" y1="22" x2="65" y2="22"/></svg>
+        </div>
+        <div class="body">
+          <h3>Tablet Zap Pad 10" 128GB Wi-Fi</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.5 (310)</div>
+          <div class="price-row"><span class="price">R$ 899</span><span class="price-old">R$ 1.199</span><span class="pct">-25%</span></div>
+          <div class="sold">420 vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="thumb">
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M30 70V40a20 20 0 0 1 40 0v30"/><rect x="24" y="68" width="14" height="18" rx="3"/><rect x="62" y="68" width="14" height="18" rx="3"/></svg>
+        </div>
+        <div class="body">
+          <h3>Headset Gamer Zap Sound 7.1 Surround</h3>
+          <div class="stars"><span class="st">★★★★★</span> 4.6 (540)</div>
+          <div class="price-row"><span class="price">R$ 169</span><span class="price-old">R$ 229</span><span class="pct">-26%</span></div>
+          <div class="sold">980 vendidos</div>
+          <a class="addbtn" href="#">ADICIONAR AO CARRINHO</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="trust">
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="7" width="15" height="10" rx="1.5"/><path d="M16 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="18.5" cy="19" r="1.8"/></svg>
+        <div><h4>Frete Grátis</h4><p>Em compras acima de R$99</p></div>
+      </div>
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6z"/><path d="M8.5 12l2.3 2.3L16 9.5"/></svg>
+        <div><h4>Compra Garantida</h4><p>Reembolso se não chegar</p></div>
+      </div>
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <div><h4>Devolução Grátis</h4><p>Até 7 dias após a compra</p></div>
+      </div>
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 2z"/><path d="M20 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"/></svg>
+        <div><h4>Atendimento 24h</h4><p>Suporte todos os dias</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="appban">
+      <div>
+        <h3 class="display">Baixe o app EletroZap</h3>
+        <p>Ofertas relâmpago em primeira mão, notificações de preço e checkout mais rápido direto do celular.</p>
+      </div>
+      <div class="stores">
+        <a class="store-btn" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 2H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm-5 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg> App Store</a>
+        <a class="store-btn" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l11 9-11 9V3z"/><path d="M14 12l4-2.3L22 12l-4 2.3z"/></svg> Google Play</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contato">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <span class="bolt" style="background:var(--primary); color:#fff;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg>
+          </span>
+          <span class="word" style="color:#fff;">Eletro<span style="color:#e4dfd2;">Zap</span></span>
+        </a>
+        <p>Eletrônicos com o menor preço, ofertas relâmpago todo dia e frete grátis em compras selecionadas.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h-2a2 2 0 0 0-2 2v10M9 13h6"/><circle cx="12" cy="12" r="9.5"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M10 9.5v5l5-2.5z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Atendimento</h5>
+        <ul>
+          <li><a href="#">Central de Ajuda</a></li>
+          <li><a href="#">Como Comprar</a></li>
+          <li><a href="#">Frete e Entregas</a></li>
+          <li><a href="#">Devolução e Reembolso</a></li>
+          <li><a href="#">Fale Conosco</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Sobre Nós</h5>
+        <ul>
+          <li><a href="#">Quem Somos</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+          <li><a href="#">Trabalhe Conosco</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Vender</h5>
+        <ul>
+          <li><a href="#">Venda na EletroZap</a></li>
+          <li><a href="#">Central do Vendedor</a></li>
+          <li><a href="#">Programa de Afiliados</a></li>
+          <li><a href="admin.html">Painel Administrativo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Pagamento</h5>
+        <div class="pay-row">
+          <span>PIX</span><span>Visa</span><span>Master</span><span>Boleto</span><span>Elo</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 EletroZap. Todos os direitos reservados.</span>
+      <span>Feito para quem ama tecnologia.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  // ---- cart count demo ----
+  const cartCount = document.getElementById('cartCount');
+  let count = 0;
+  document.querySelectorAll('.addbtn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      count++;
+      cartCount.textContent = count;
+    });
+  });
+
+  // ---- flash sale countdown ----
+  let totalSeconds = 2 * 3600 + 45 * 60 + 30; // 02:45:30
+  const hEl = document.getElementById('cd-h');
+  const mEl = document.getElementById('cd-m');
+  const sEl = document.getElementById('cd-s');
+  function pad(n){ return n.toString().padStart(2,'0'); }
+  function tick(){
+    if (totalSeconds <= 0){ totalSeconds = 2 * 3600 + 45 * 60 + 30; } // loop demo
+    totalSeconds--;
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    hEl.textContent = pad(h);
+    mEl.textContent = pad(m);
+    sEl.textContent = pad(s);
+  }
+  setInterval(tick, 1000);
+
+  // ---- mobile burger: simple nav overlay ----
+  const burger = document.getElementById('burger');
+  burger.addEventListener('click', () => {
+    let panel = document.getElementById('mobileNav');
+    if (panel) { panel.remove(); return; }
+    panel = document.createElement('div');
+    panel.id = 'mobileNav';
+    panel.style.cssText = 'position:fixed;inset:0;top:70px;background:#fff;z-index:80;padding:26px;display:flex;flex-direction:column;gap:20px;font-size:15px;font-weight:600;';
+    const links = [['Celulares','#produtos'],['Informática','#produtos'],['Áudio','#produtos'],['Ofertas Relâmpago','#flash'],['Contato','#contato']];
+    links.forEach(([label, href]) => {
+      const a = document.createElement('a');
+      a.href = href; a.textContent = label;
+      a.style.cssText = 'color:#222;border-bottom:1px solid #eee;padding-bottom:14px;';
+      a.addEventListener('click', () => panel.remove());
+      panel.appendChild(a);
+    });
+    document.body.appendChild(panel);
+  });
+
+  // ---- back to top ----
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+
+</body>
+</html>
